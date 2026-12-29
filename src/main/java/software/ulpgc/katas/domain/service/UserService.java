@@ -2,7 +2,7 @@ package software.ulpgc.katas.domain.service;
 
 import software.ulpgc.katas.domain.model.User;
 import software.ulpgc.katas.domain.model.UserReport;
-import software.ulpgc.katas.domain.model.UserSummary;
+import software.ulpgc.katas.ports.UserReader;
 
 import java.util.List;
 import java.util.Optional;
@@ -13,9 +13,13 @@ public class UserService {
 
     public UserService(List<User> users) {
         this.report = new UserReport(
-            List.copyOf(users),
+                List.copyOf(users),
                 new UserTransformer().transform(users)
         );
+    }
+
+    public UserService(UserReader reader) {
+        this(reader.read());
     }
 
     public UserReport report() {
@@ -23,6 +27,8 @@ public class UserService {
     }
 
     public Optional<User> findByName(String name) {
-        return report.users().stream().filter(user -> user.name().equalsIgnoreCase(name)).findFirst();
+        return report.users().stream()
+                .filter(user -> user.name().equalsIgnoreCase(name))
+                .findFirst();
     }
 }
