@@ -7,6 +7,6 @@ CREATE TABLE IF NOT EXISTS users (
 
 INSERT OR REPLACE INTO users VALUES
        (1, 'Alba', 'female', 26),
-       (2, 'Bruno', 'male', 26),
-       (3, 'Carla', 'female', 26),
-       (4, 'Diego', 'male', 26);
+       (2, 'Bruno', 'male', 16),
+       (3, 'Carla', 'female', 34),
+       (4, 'Diego', 'male', 18);
